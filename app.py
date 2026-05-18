@@ -205,7 +205,7 @@ def analyze_eyes():
         content.append({'type': 'text', 'text': '\n## Left Eye Close-up (right side of frame)'})
         content.append(img_block(right_crop))
 
-    for i, f in enumerate(vid_frames[:4]):
+    for i, f in enumerate(vid_frames[:1]):
         if f:
             content.append({'type': 'text', 'text': f'*Video frame {i+1} — motion/blink reference*'})
             content.append(img_block(f))
@@ -218,7 +218,7 @@ def analyze_eyes():
             return jsonify({'success': False, 'error': 'API key not set'})
         response = c.messages.create(
             model='claude-sonnet-4-6',
-            max_tokens=4096,
+            max_tokens=1500,
             messages=[{'role': 'user', 'content': content}]
         )
         return jsonify({'success': True, 'analysis': response.content[0].text})
